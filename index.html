@@ -186,7 +186,7 @@ function dec(str){try{str=str.trim().replace(/\s/g,'').replace(/-/g,'+').replace
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 
 // ====== DATA ======
-const DATA="HG5KOd3slVEpXTaHsO5cYBI6jva5O2p3YoTO4kohSmvbgPsLL11i6oOmOzNAhL6Z8QVaCMbhzLomMXnO55rTDlF-jv3V6WgeMILunMstESzVn9TkOk5gjLfDEFADOcT-rDg2R3jShbtZNxE9ytGbUWcVf5_DpkF6eXuqkbNEEUTDtcD_cn1NgeSMpSwya4v9maArKj3e7MGeUVwszv7z9TNJftuXz_FxX33n_I8OegBbgaqWWWJ4boWn9hwjT2T5n6YXM1E20YrAFDtRdvSLuWRmSHewp_8YOlXV4InbES1_l-mF-2hmPtPwzfFQADGjv9PxG1hxzfnXlnNXdp6JwgE6RibJ8vUfOldmjvjxSzVEK8jsqFM5DizExaFHZEo";
+const DATA="HG5KOd3slVEpXTaHsO5cYBI6jva5O2p3YoTO4kohSmvbgPsLL11i6oOmOzNAhL6Z8QVaCMbhzLomMXnO55rTDlF-jv3V6WgeMILunMstESzVktPkPFt9wbnNd2wffsrw3gE8TzGt9LUWeAl8k76-WGsNY5-IvlkeUHrmn70gOEWPrdiNS3dFyOqC1xU4Y8LlgdIeOyzJvrGvXhAiwIzG5CJeLKumwL1pRxrb4MgAdGdnne2OQRBBaYa_6FUtQRbAmKUPLRguyef_CyZaLfqFwlwlUG_RhfwWMxLb7uj5EiN20PGdl0RhOtvygLJQYnyPvNnuSQ08tqLX4zA6KtO0y0xyHUmbsdUCMlMxmr3xRTtcet20vFdrWS3Mhu4";
 const G=dec(DATA); let me='';
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
