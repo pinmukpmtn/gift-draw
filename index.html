@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Secret Santa 🎄 จับฉลากคริสต์มาส</title>
+<title>Secret Santa 🎄 Christmas Gift Draw</title>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;600&family=Mali:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#c8323c;--red2:#e8545c;--green:#1f5e46;--green2:#2f8a63;--gold:#f2c14e;--cream:#fff7ea;--night:#0f2a22;--ink:#3a2420}
@@ -112,69 +112,69 @@ label{font-weight:600;display:block;margin-top:14px}
   <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <header>
     <div class="kicker">Secret Santa 2026</div>
-    <h1 id="ttl">จับฉลาก<span>คริสต์มาส</span> 🎄</h1>
+    <h1 id="ttl">Secret <span>Santa</span> 🎄</h1>
     <div class="rule">
-      <span class="pill">🎁 ของขวัญที่ <b>สื่อถึงคนที่จับได้</b></span>
-      <span class="pill">💰 งบ <b>300 บาท</b></span>
-      <span class="pill">🤫 ห้ามบอกใคร</span>
+      <span class="pill">🎁 A gift that <b>represents them</b></span>
+      <span class="pill">💰 Budget <b>300 THB</b></span>
+      <span class="pill">🤫 Keep it secret</span>
     </div>
   </header>
 
   <!-- step 1: who are you -->
   <section class="card" id="stepWho">
-    <p class="title">ป้ายชื่อไหนคือเธอ? 🏷️</p>
-    <p class="sub">แตะป้ายชื่อตัวเองนะ ห้ามแตะของเพื่อน! 🙅</p>
+    <p class="title">Which name tag is yours? 🏷️</p>
+    <p class="sub">Tap your own name — no peeking at friends’! 🙅</p>
     <div class="tags" id="whoList"></div>
   </section>
 
   <!-- step 2: shake the globe -->
   <section class="card hide" id="stepReady">
-    <p class="title">สวัสดี <span id="meName"></span> 🎅</p>
-    <p class="sub">ในลูกแก้วมีชื่อเพื่อนทุกคน (ไม่มีชื่อเธอ)</p>
+    <p class="title">Hi <span id="meName"></span> 🎅</p>
+    <p class="sub">Everyone’s name is in the snow globe (except yours)</p>
     <div class="globe-wrap">
       <div class="globe" id="globe"><div class="ground"></div><div class="tree">🎄</div></div>
       <div class="base">SECRET SANTA</div>
     </div>
     <div class="chips" id="chips"></div>
     <div class="status" id="status"></div>
-    <div class="hint2" id="shakeHint">📱 เขย่ามือถือ หรือลากนิ้วหมุนลูกแก้วเล่นได้นะ</div>
-    <button class="btn" id="drawBtn">เขย่าลูกแก้ว! ❄️</button>
-    <button class="btn ghost" id="notMe">ไม่ใช่ฉัน กลับไปเลือกใหม่</button>
+    <div class="hint2" id="shakeHint">📱 Shake your phone, or swipe the globe to play with the snow</div>
+    <button class="btn" id="drawBtn">Shake the globe! ❄️</button>
+    <button class="btn ghost" id="notMe">Not me — go back</button>
   </section>
 
   <!-- step 3: envelope -->
   <section class="card hide" id="stepDone">
-    <p class="title">📮 จดหมายจากซานต้า</p>
+    <p class="title">📮 A letter from Santa</p>
     <div class="env" id="env">
       <div class="back"></div>
-      <div class="letter"><small>เธอคือซานต้าลับของ…</small><div class="who" id="resName"></div><small>🎄 Merry Christmas 🎄</small></div>
+      <div class="letter"><small>You are the Secret Santa for…</small><div class="who" id="resName"></div><small>🎄 Merry Christmas 🎄</small></div>
       <div class="front"></div><div class="flap"></div><div class="seal">🎅</div>
     </div>
     <div class="mission">
-      <h3>🎯 ภารกิจของเธอ</h3>
-      <div>หาของขวัญที่ <b>สื่อถึง <span id="resName2"></span></b> ให้ได้มากที่สุด</div>
-      <div class="budget">💰 <span>งบ</span> <b>300</b> <span>บาท</span></div>
-      <div style="font-size:14px;font-weight:600">💡 ไอเดียของขวัญ (แบบแซวๆ)</div>
+      <h3>🎯 Your mission</h3>
+      <div>Find a gift that <b>represents <span id="resName2"></span></b> as much as possible</div>
+      <div class="budget">💰 <span>Budget</span> <b>300</b> <span>THB</span></div>
+      <div style="font-size:14px;font-weight:600">💡 Gift ideas (just for fun)</div>
       <div class="idea" id="idea"></div>
-      <button class="btn gold small" id="ideaBtn">🎲 สุ่มไอเดียใหม่</button>
+      <button class="btn gold small" id="ideaBtn">🎲 Another idea</button>
     </div>
-    <div class="secret">🤫 ความลับนี้มีแค่เธอที่รู้นะ</div>
-    <button class="btn ghost" id="hideBtn">🙈 ปิดหน้าจอ</button>
+    <div class="secret">🤫 Only you know this secret</div>
+    <button class="btn ghost" id="hideBtn">🙈 Hide screen</button>
   </section>
 
   <!-- admin (hidden; tap title 5x) -->
   <section class="card hide" id="pAdmin" style="margin-top:20px">
-    <p class="title">🛠️ ผู้จัด</p>
+    <p class="title">🛠️ Organizer</p>
     <div id="checks"></div>
-    <button class="btn ghost" id="revealBtn" style="margin-top:12px">👀 ดูผลทั้งหมด (สำหรับเทส)</button>
+    <button class="btn ghost" id="revealBtn" style="margin-top:12px">👀 Show all results (for testing)</button>
     <div id="pairs" class="hide"></div>
-    <label>🔓 ถอดรหัสผลจาก Google Sheet</label>
-    <input id="decIn" placeholder="วางผลที่เข้ารหัสจากชีต">
+    <label>🔓 Decode a result from Google Sheet</label>
+    <input id="decIn" placeholder="Paste an encoded result from the sheet">
     <div class="row" id="decOut">—</div>
-    <button class="btn ghost" id="clearBtn">🧹 ล้างผลที่จำไว้บนเครื่องนี้</button>
+    <button class="btn ghost" id="clearBtn">🧹 Clear saved result on this device</button>
   </section>
 
-  <div class="foot">แตะตรงไหนก็ได้บนจอ ✨ · made with ❤️ & ❄️</div>
+  <div class="foot">Tap anywhere ✨ · made with ❤️ & ❄️</div>
 </div>
 
 <script>
@@ -202,11 +202,11 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 let taps=0,tt;$('ttl').onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;const a=$('pAdmin');show(a,a.classList.contains('hide'))}};
 (function(){
   const t=G.a.map(n=>G.m[n]);
-  [['ทุกคนมีคนให้ของ ('+G.a.length+' คน)',G.a.every(n=>G.m[n])],['ไม่มีใครถูกจับซ้ำ',new Set(t).size===G.a.length&&t.every(x=>G.a.includes(x))],['ไม่มีใครได้ชื่อตัวเอง',G.a.every(n=>G.m[n]!==n)]]
+  [['Everyone has a giftee ('+G.a.length+' people)',G.a.every(n=>G.m[n])],['No one is drawn twice',new Set(t).size===G.a.length&&t.every(x=>G.a.includes(x))],['No one drew themselves',G.a.every(n=>G.m[n]!==n)]]
    .forEach(([l,v])=>{const r=document.createElement('div');r.className='row';r.textContent=(v?'✅ ':'❌ ')+l;$('checks').append(r)});
-  $('revealBtn').onclick=e=>{const P=$('pairs');if(P.classList.contains('hide')){P.innerHTML='';G.a.forEach(n=>{const r=document.createElement('div');r.className='row';r.textContent=n+'  🎁➜  '+G.m[n];P.append(r)});show(P,1);e.target.textContent='🙈 ซ่อนผล'}else{show(P,0);e.target.textContent='👀 ดูผลทั้งหมด (สำหรับเทส)'}};
-  $('decIn').oninput=()=>{const o=dec($('decIn').value);$('decOut').textContent=o?(o.f+'  🎁➜  '+o.t+(o.t===G.m[o.f]?'  ✅ ตรงกับระบบ':'  ❌ ไม่ตรง')):'—'};
-  $('clearBtn').onclick=e=>{store.del('gift-'+G.s);e.target.textContent='✓ ล้างแล้ว รีเฟรชได้เลย'};
+  $('revealBtn').onclick=e=>{const P=$('pairs');if(P.classList.contains('hide')){P.innerHTML='';G.a.forEach(n=>{const r=document.createElement('div');r.className='row';r.textContent=n+'  🎁➜  '+G.m[n];P.append(r)});show(P,1);e.target.textContent='🙈 Hide results'}else{show(P,0);e.target.textContent='👀 Show all results (for testing)'}};
+  $('decIn').oninput=()=>{const o=dec($('decIn').value);$('decOut').textContent=o?(o.f+'  🎁➜  '+o.t+(o.t===G.m[o.f]?'  ✅ matches':'  ❌ does not match')):'—'};
+  $('clearBtn').onclick=e=>{store.del('gift-'+G.s);e.target.textContent='✓ Cleared — refresh the page'};
 })();
 
 // ---- step 1 ----
@@ -217,7 +217,7 @@ let taps=0,tt;$('ttl').onclick=()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>ta
 })();
 function pick(n){
   me=n;$('meName').textContent=n;
-  const db=$('drawBtn');delete db.dataset.ok;db.textContent='เขย่าลูกแก้ว! ❄️';
+  const db=$('drawBtn');delete db.dataset.ok;db.textContent='Shake the globe! ❄️';
   $('chips').innerHTML='';G.a.filter(x=>x!==n).forEach(x=>{const s=document.createElement('span');s.className='chip';s.textContent=x;$('chips').append(s)});
   $('status').textContent='';
   show($('stepWho'),0);show($('stepReady'),1);
@@ -233,26 +233,26 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // ---- step 2: shake ----
 $('drawBtn').onclick=async()=>{
   const db=$('drawBtn');
-  if(!db.dataset.ok){db.dataset.ok='1';db.textContent=`ใช่ ฉันคือ ${me} 👉 แตะอีกที`;return}
+  if(!db.dataset.ok){db.dataset.ok='1';db.textContent=`Yes, I’m ${me} 👉 tap again`;return}
   show(db,0);show($('notMe'),0);show($('shakeHint'),0);$('globe').dataset.busy='1';
   const st=$('status'),globe=$('globe'),pool=shuffle(G.a.filter(x=>x!==me));
   for(const n of ['3','2','1']){st.innerHTML='<span class="count">'+n+'</span>';beep(660,.2,'triangle',.18);await wait(700)}
-  st.textContent='เขย่าาาา ❄️❄️❄️';
+  st.textContent='Shaaake ❄️❄️❄️';
   // snow + name bits swirling inside globe
   const bits=[];for(let i=0;i<26;i++){const s=document.createElement('div');s.className='flake';s.textContent='❄';globe.append(s);bits.push({el:s,a:Math.random()*6.28,r:20+Math.random()*80,v:.05+Math.random()*.08})}
   const names=pool.map(n=>{const s=document.createElement('div');s.className='nameBit';s.textContent=n;globe.append(s);return {el:s,a:Math.random()*6.28,r:30+Math.random()*55,v:.04+Math.random()*.05}});
   let speed=1,run=true;
   (function spin(){if(!run)return;[...bits,...names].forEach(p=>{p.a+=p.v*speed;p.el.style.left=(110+Math.cos(p.a)*p.r-p.el.offsetWidth/2)+'px';p.el.style.top=(100+Math.sin(p.a)*p.r*.8-p.el.offsetHeight/2)+'px'});requestAnimationFrame(spin)})();
   globe.classList.add('shake');
-  const msgs=['ใครน้าาา 🤔','หิมะตกหนักมาก ❄️','ซานต้ากำลังเลือก… 🎅','ใจเต้นตึกตัก 💓','อีกนิดดด 🤞'];
+  const msgs=['Who could it be? 🤔','What a snowstorm ❄️','Santa is choosing… 🎅','Heart pounding 💓','Almost there 🤞'];
   for(let k=0;k<msgs.length;k++){st.textContent=msgs[k];for(let j=0;j<6;j++){beep(900+Math.random()*500,.05,'square',.04);await wait(140+k*40)}if(k===2)globe.classList.replace('shake','shake2');speed=1+k*.6}
   globe.classList.remove('shake','shake2');
   // slow down, names fade out one by one
   for(let s=speed;s>.15;s*=.8){speed=s;await wait(90)}
-  st.textContent='เอ๊ะ… หิมะเริ่มสงบแล้ว…';
+  st.textContent='Oh… the snow is settling…';
   for(const n of names){n.el.style.opacity=0;beep(500,.08,'sine',.08);await wait(350)}
   await wait(500);run=false;
-  st.textContent='📮 มีจดหมายมาส่ง!';await wait(900);
+  st.textContent='📮 You’ve got mail!';await wait(900);
   finish(false);
 };
 
@@ -269,21 +269,21 @@ function finish(again){
   setTimeout(()=>{env.classList.add('open');bells();setTimeout(confetti,900)},500);
 }
 const IDEAS=[
- ['👔','ชอบใส่เสื้อยับๆ มา? → เตารีดพกพา หรือสเปรย์ฉีดผ้าเรียบ'],
- ['⏰','มาสายประจำ? → นาฬิกาปลุกเสียงดังที่สุดในตลาด'],
- ['🔋','แบตมือถือเหลือ 2% ตลอด? → พาวเวอร์แบงก์ (แถมเขียนว่า "ชาร์จด้วย!")'],
- ['☕','ไม่มีกาแฟคือไม่ตื่น? → แก้วใบใหญ่ + กาแฟซอง 1 แพ็ก'],
- ['😴','หลับได้ทุกที่? → หมอนรองคอ + ผ้าปิดตาลายตลก'],
- ['🍜','หิวตลอดเวลา? → ชุดมาม่า/ขนมรวมมิตร ประกาศว่า "เลี้ยงไม่โต"'],
- ['🧦','ถุงเท้าไม่เคยคู่กัน? → ถุงเท้าแพ็ก 5 คู่ สีเดียวกันหมด'],
- ['🔑','ลืมกุญแจ/ลืมของบ่อย? → พวงกุญแจมีกระดิ่ง หาง่ายแน่นอน'],
- ['🎤','ร้องคาราโอเกะไม่ยอมวางไมค์? → ไมค์ของเล่น เอาไว้ร้องที่บ้าน'],
- ['📸','เซลฟี่ทุก 5 นาที? → ไม้เซลฟี่ หรือไฟวงแหวนจิ๋ว'],
- ['🌿','บ่นว่าเครียดทุกวัน? → ต้นไม้ปลูกง่าย + ป้าย "ห้ามตาย"'],
- ['💸','บ่นจนทุกสิ้นเดือน? → กระปุกออมสินที่แกะไม่ได้'],
- ['🐱','รักแมวยิ่งกว่าคน? → ของเล่นแมว (ให้แมว ไม่ใช่ให้เขา)'],
- ['🍫','ไดเอทพรุ่งนี้มาตลอด? → ช็อกโกแลตกล่องใหญ่ ไว้เริ่มพรุ่งนี้'],
- ['💬','ตอบแชทช้ามาก? → แท่นวางมือถือ จะได้เห็นข้อความสักที'],
+ ['👔','Always in wrinkled shirts? → A travel iron or wrinkle-release spray'],
+ ['⏰','Always late? → The loudest alarm clock you can find'],
+ ['🔋','Phone always at 2%? → A power bank (with a note: "CHARGE IT!")'],
+ ['☕','Useless before coffee? → A giant mug + a pack of coffee'],
+ ['😴','Falls asleep anywhere? → Neck pillow + a funny eye mask'],
+ ['🍜','Always hungry? → A snack mega-pack labeled "Bottomless"'],
+ ['🧦','Socks never match? → 5 pairs of identical socks'],
+ ['🔑','Always losing keys? → A keychain with a bell'],
+ ['🎤','Never lets go of the karaoke mic? → A toy mic for home concerts'],
+ ['📸','Selfie every 5 minutes? → A selfie stick or mini ring light'],
+ ['🌿','Stressed every day? → An easy plant + a tag: "Do not die"'],
+ ['💸','Broke every month-end? → A piggy bank that can’t be opened'],
+ ['🐱','Loves cats more than people? → A cat toy (for the cat, not them)'],
+ ['🍫','Diet starts tomorrow, every day? → A big box of chocolate'],
+ ['💬','Replies to chats days later? → A phone stand so they finally see messages'],
 ];
 let ideaOrder=shuffle([...IDEAS.keys()]),ideaI=0;
 function nextIdea(){const el=$('idea');el.style.opacity=0;setTimeout(()=>{const [e,t]=IDEAS[ideaOrder[ideaI++%IDEAS.length]];el.innerHTML='';const sp=document.createElement('span');sp.className='em';sp.textContent=e;el.append(sp,document.createTextNode(t));el.style.opacity=1},200);beep(1200,.08,'triangle',.08)}
