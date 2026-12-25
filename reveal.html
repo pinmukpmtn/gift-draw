@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>เฉลย Secret Santa 🎄</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;600&family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8323c;--green:#1f5e46;--gold:#f2c14e;--cream:#fff7ea;--ink:#3a2420}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:'Mitr',sans-serif;color:var(--cream);overflow:hidden;user-select:none;cursor:pointer;
+ background:radial-gradient(ellipse at 50% -10%,#2e6b52 0%,#163d31 45%,#0b211a 100%)}
+#snow{position:fixed;inset:0;pointer-events:none}
+.lights{position:fixed;top:10px;left:0;right:0;display:flex;justify-content:space-around;pointer-events:none}
+.lights i{width:16px;height:22px;border-radius:50% 50% 45% 45%;animation:blink 1.6s infinite}
+.lights i:nth-child(4n+1){background:#ff5a5f}.lights i:nth-child(4n+2){background:var(--gold);animation-delay:.4s}
+.lights i:nth-child(4n+3){background:#6fe3a5;animation-delay:.8s}.lights i:nth-child(4n){background:#7ec8ff;animation-delay:1.2s}
+@keyframes blink{50%{opacity:.25}}
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
+.hide{display:none!important}
+.kicker{font-size:clamp(14px,2vw,22px);letter-spacing:.35em;color:var(--gold)}
+h1{font-family:'Mali';font-size:clamp(44px,8vw,110px);margin:8px 0;text-shadow:0 5px 0 #7a1c22;line-height:1.05}
+h1 span{color:var(--gold)}
+.big{font-family:'Mali';font-size:clamp(56px,11vw,160px);line-height:1.05;margin:6px 0;word-break:break-word}
+.gold{color:var(--gold)}.red{color:#ff6b72}
+.label{font-size:clamp(20px,3vw,38px);opacity:.9}
+.hint{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:clamp(12px,1.4vw,16px);opacity:.55}
+.progress{position:fixed;top:44px;left:0;right:0;display:flex;gap:8px;justify-content:center}
+.progress b{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.2)}
+.progress b.done{background:var(--gold)}.progress b.now{background:#ff6b72;box-shadow:0 0 12px #ff6b72}
+.btn{margin-top:30px;border:0;font:inherit;font-size:clamp(18px,2.4vw,28px);font-weight:600;padding:16px 44px;border-radius:999px;background:var(--red);color:#fff;box-shadow:0 6px 0 #8a1f27;cursor:pointer}
+.reel{height:1.2em;overflow:hidden;font-family:'Mali';font-size:clamp(56px,11vw,160px);line-height:1.2;min-width:60vw;
+ border:4px dashed var(--gold);border-radius:30px;margin:10px 0;display:flex;align-items:center;justify-content:center}
+.reel.glow{animation:glow .3s infinite alternate}
+@keyframes glow{from{box-shadow:0 0 0 0 var(--gold)}to{box-shadow:0 0 50px 10px var(--gold)}}
+.count{font-family:'Mali';font-size:clamp(120px,22vw,320px);color:var(--gold);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+.tease{font-family:'Mali';font-size:clamp(20px,3vw,40px);min-height:1.4em;color:var(--gold)}
+.photo{display:flex;align-items:center;gap:4vw;flex-wrap:wrap;justify-content:center}
+.card{background:var(--cream);color:var(--ink);border-radius:28px;padding:24px 40px;min-width:26vw;box-shadow:0 18px 40px rgba(0,0,0,.4);position:relative}
+.card small{display:block;font-size:clamp(14px,1.8vw,24px);opacity:.6}
+.card .n{font-family:'Mali';font-size:clamp(40px,7vw,100px);line-height:1.1;color:var(--red)}
+.card.g .n{color:var(--green)}
+.arrow{font-size:clamp(50px,8vw,120px)}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:fl .6s}
+@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;width:min(1200px,92vw);margin-top:20px}
+.grid div{background:rgba(255,255,255,.1);border-radius:16px;padding:12px 18px;font-size:clamp(16px,1.8vw,24px)}
+.grid b{color:var(--gold)}
+.conf{position:fixed;top:-40px;font-size:30px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(600deg)}}
+.shake{animation:sh .15s infinite}
+@keyframes sh{25%{transform:translate(-6px,3px) rotate(-1deg)}75%{transform:translate(6px,-3px) rotate(1deg)}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="progress" id="prog"></div>
+<div class="flash" id="flash"></div>
+
+<section class="stage" id="sIntro">
+  <div class="kicker">SECRET SANTA 2026</div>
+  <h1>เฉลย<span>ซานต้าลับ</span> 🎅</h1>
+  <div class="label">ใครแอบเป็นซานต้าให้ใคร… ถึงเวลารู้ความจริงแล้ว!</div>
+  <button class="btn" id="startBtn">🎄 เริ่มเฉลย</button>
+</section>
+
+<section class="stage hide" id="sAsk">
+  <div class="label">คนถัดไปที่จะได้รู้ว่า… ใครเป็นซานต้าของตัวเอง</div>
+  <div class="big gold pop" id="askName"></div>
+  <div class="label" style="margin-top:14px">🎁 ยกของขวัญขึ้นมาโชว์หน่อย!</div>
+</section>
+
+<section class="stage hide" id="sSpin">
+  <div class="label">ซานต้าลับของ <b class="gold" id="spinFor"></b> คือ…</div>
+  <div class="reel" id="reel"><span id="reelTxt"></span></div>
+  <div class="tease" id="tease"></div>
+</section>
+
+<section class="stage hide" id="sPhoto">
+  <div class="kicker">📸 ถ่ายรูปได้เลย!</div>
+  <div class="photo" style="margin-top:20px">
+    <div class="card g"><small>🎅 ซานต้าลับ</small><div class="n" id="pGiver"></div></div>
+    <div class="arrow">🎁➜</div>
+    <div class="card"><small>ผู้รับของขวัญ</small><div class="n" id="pRecv"></div></div>
+  </div>
+  <div class="label" style="margin-top:26px">ของขวัญนี้สื่อถึงยังไง? ให้ซานต้าเล่าหน่อย 😆</div>
+</section>
+
+<section class="stage hide" id="sEnd">
+  <h1>Merry <span>Christmas!</span> 🎄</h1>
+  <div class="label">ขอบคุณซานต้าลับทุกคน ❤️</div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="hint" id="hint">แตะจอ / กด Space หรือ → เพื่อไปต่อ · ← ย้อนกลับ · F เต็มจอ</div>
+
+<script>
+const KEY="giftswap-2026-pinmuk";
+const $=id=>document.getElementById(id);
+function dec(str){try{str=str.trim().replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';const raw=atob(str),k=new TextEncoder().encode(KEY);const b=Uint8Array.from(raw,(c,i)=>c.charCodeAt(0)^k[i%k.length]^((i*37)&255));return JSON.parse(new TextDecoder().decode(b))}catch(e){return null}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const DATA="HG5KOd3slVEpXTaHsO5cYBI6jva5O2p3YoTO4kohSmvbgPsLL11i6oOmOzNAhL6Z8QVaCMbhzLomMXnO55rTDlF-jv3V6WgeMILunMstESzVktPkPFt9wbnNd2wffsrw3gE8TzGt9LUWeAl8k76-WGsNY5-IvlkeUHrmn70gOEWPrdiNS3dFyOqC1xU4Y8LlgdIeOyzJvrGvXhAiwIzG5CJeLKumwL1pRxrb4MgAdGdnne2OQRBBaYa_6FUtQRbAmKUPLRguyef_CyZaLfqFwlwlUG_RhfwWMxLb7uj5EiN20PGdl0RhOtvygLJQYnyPvNnuSQ08tqLX4zA6KtO0y0xyHUmbsdUCMlMxmr3xRTtcet20vFdrWS3Mhu4";
+const G=dec(DATA);
+// giver of each receiver
+const santaOf={};G.a.forEach(g=>santaOf[G.m[g]]=g);
+// reveal order: follow the chain (receiver of a reveal is asked next after they are revealed as... ) -> start random, next = the santa just revealed
+const order=[];{const left=new Set(G.a);let cur=shuffle([...G.a])[0];
+ while(left.size){if(!left.has(cur))cur=[...left][0];order.push(cur);left.delete(cur);cur=santaOf[cur]}}
+
+// snow
+(function(){const c=$('snow'),x=c.getContext&&c.getContext('2d');if(!x)return;let W,H,f=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+ for(let i=0;i<140;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+.6,s:Math.random()*.8+.3,d:Math.random()*6});
+ (function loop(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';f.forEach(p=>{p.y+=p.s;p.x+=Math.sin((p.y+p.d*50)/40)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(loop)})()})();
+
+// sound
+let AC=null;
+function beep(f,d,type='sine',v=.15){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function drum(ms){const end=Date.now()+ms;(function t(){if(Date.now()>end)return;beep(90+Math.random()*30,.06,'triangle',.25);setTimeout(t,55)})()}
+function fanfare(){[523,659,784,1047,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.35,'triangle',.2),k*140))}
+function bells(){[1319,1319,1319,0,1319,1319,1319,0,1319,1568,1047,1175,1319].forEach((f,k)=>f&&setTimeout(()=>beep(f,.25,'triangle',.12),k*150))}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function confetti(n=70){const e=['❄️','🎄','⭐','🎁','🔔','✨','🎅'];for(let k=0;k<n;k++){const d=document.createElement('div');d.className='conf';d.textContent=e[k%e.length];d.style.left=Math.random()*100+'vw';d.style.animationDuration=(2.5+Math.random()*2.5)+'s';d.style.animationDelay=Math.random()*.8+'s';document.body.append(d);setTimeout(()=>d.remove(),6000)}}
+
+// progress
+function prog(i){$('prog').innerHTML='';order.forEach((_,k)=>{const b=document.createElement('b');if(k<i)b.className='done';if(k===i)b.className='now';$('prog').append(b)})}
+function only(id){['sIntro','sAsk','sSpin','sPhoto','sEnd'].forEach(s=>$(s).classList.toggle('hide',s!==id))}
+
+// state machine: per pair -> ask -> spin(auto) -> photo(hold)
+let idx=-1,phase='intro',busy=false;
+async function next(){
+  if(busy)return;
+  if(phase==='intro'||phase==='photo'){idx++;if(idx>=order.length)return end();
+    phase='ask';prog(idx);$('askName').textContent=order[idx];$('askName').classList.remove('pop');void $('askName').offsetWidth;$('askName').classList.add('pop');only('sAsk');beep(880,.2,'triangle',.15);return}
+  if(phase==='ask'){phase='spin';busy=true;await spin(order[idx]);busy=false;phase='photo';return}
+  if(phase==='end')return;
+}
+async function spin(recv){
+  const giver=santaOf[recv];only('sSpin');$('spinFor').textContent=recv;
+  const reel=$('reelTxt'),tease=$('tease'),box=$('reel');
+  // countdown
+  for(const n of ['3','2','1']){reel.innerHTML='<span class="count" style="font-size:1em">'+n+'</span>';beep(660,.25,'triangle',.2);await wait(750)}
+  const pool=shuffle(G.a.filter(x=>x!==recv));let i=0,d=50;box.classList.add('glow');$('sSpin').classList.add('shake');drum(4200);
+  const msgs=['ใครน้าาา 🤔','คนนี้หรือเปล่า? 👀','ใจเต้นแรงมาก 💓','ใกล้แล้ว…','อีกนิดดด 🤞'];let step=0;
+  while(d<480){reel.textContent=pool[i++%pool.length];beep(700+(i%5)*90,.04,'square',.05);if(step++%8===0)tease.textContent=msgs[Math.min(msgs.length-1,Math.floor(step/8))];if(d>220)$('sSpin').classList.remove('shake');await wait(d);d*=d<160?1.07:1.13}
+  // fake stop on someone else
+  const fake=pool.find(x=>x!==giver)||giver;reel.textContent=fake;tease.textContent='หยุดที่… '+fake+' ?!';beep(300,.4,'sawtooth',.1);await wait(1400);
+  tease.textContent='เดี๋ยวก่อน… 🤚';drum(1400);await wait(1500);
+  // reveal
+  $('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');
+  box.classList.remove('glow');reel.textContent=giver;reel.classList.add('pop');tease.textContent='🎉🎉🎉';fanfare();confetti();
+  await wait(1600);reel.classList.remove('pop');
+  $('pGiver').textContent=giver;$('pRecv').textContent=recv;only('sPhoto');
+}
+function back(){if(busy)return;if(phase==='photo'){phase='ask';only('sAsk');return}if(phase==='ask'&&idx>0){idx--;phase='photo';prog(idx);$('pGiver').textContent=santaOf[order[idx]];$('pRecv').textContent=order[idx];only('sPhoto')}}
+function end(){phase='end';prog(order.length);only('sEnd');$('grid').innerHTML='';order.forEach(r=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=santaOf[r];d.append('🎅 ',b,' 🎁➜ '+r);$('grid').append(d)});bells();confetti(120)}
+
+$('startBtn').onclick=e=>{e.stopPropagation();next()};
+document.body.addEventListener('click',e=>{if(phase!=='intro')next()});
+addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();next()}else if(e.key==='ArrowLeft')back();else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
+</script>
+</body>
+</html>
