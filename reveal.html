@@ -67,6 +67,32 @@ h1 span{color:var(--gold)}
 body.photoMode .hint,body.photoMode .progress,body.photoMode #demoTag{opacity:0;transition:opacity .4s}
 .confirm{margin-top:18px;font-size:clamp(14px,1.8vw,20px);color:#ffe07a;min-height:1.4em}
 
+
+/* --- photo polish --- */
+.kicker{letter-spacing:.08em}
+.card{padding:20px 34px 26px;display:flex;flex-direction:column;align-items:center}
+.card small{margin-bottom:10px;letter-spacing:0}
+.card .n{line-height:1.35;padding-top:.1em}
+.photo{align-items:stretch}
+.photo .card{flex:1 1 0;justify-content:center}
+.arrow{align-self:center}
+@media (orientation:portrait){
+  .stage{padding:20px 16px}
+  .frame{width:94vw;padding:34px 18px 26px;box-shadow:0 0 0 7px #fff,0 0 0 14px var(--red),0 20px 40px rgba(0,0,0,.45)}
+  .fhead{font-size:5vw;letter-spacing:.12em;margin-bottom:18px}
+  .photo{flex-direction:column;gap:10px;flex-wrap:nowrap}
+  .photo .card{width:100%;min-width:0;padding:18px 16px 22px}
+  .card small{font-size:4.2vw}
+  .card .n{font-size:13vw}
+  .arrow{font-size:12vw;transform:none}
+  .ffoot{font-size:4.2vw;margin-top:18px}
+  .corner{font-size:10vw}
+  .corner.tl,.corner.tr{top:-6vw}.corner.bl,.corner.br{bottom:-6vw}.corner.tl,.corner.bl{left:-3vw}.corner.tr,.corner.br{right:-3vw}
+  .big,.reel{font-size:15vw}.reel{min-width:86vw}
+  .label{font-size:5vw}
+  h1{font-size:12vw}
+}
+
 </style>
 </head>
 <body>
