@@ -60,6 +60,7 @@ h1 span{color:var(--gold)}
 <canvas id="snow"></canvas>
 <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="progress" id="prog"></div>
+<div id="demoTag" class="hide" style="position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#ffe07a;color:#3a2420;font-weight:600;padding:6px 16px;border-radius:999px;z-index:5">🧪 โหมดทดลอง · ชื่อปลอม ไม่ใช่ผลจริง</div>
 <div class="flash" id="flash"></div>
 
 <section class="stage" id="sIntro">
@@ -105,7 +106,10 @@ const $=id=>document.getElementById(id);
 function dec(str){try{str=str.trim().replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';const raw=atob(str),k=new TextEncoder().encode(KEY);const b=Uint8Array.from(raw,(c,i)=>c.charCodeAt(0)^k[i%k.length]^((i*37)&255));return JSON.parse(new TextDecoder().decode(b))}catch(e){return null}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const DATA="HG5KOd3slVEpXTaHsO5cYBI6jva5O2p3YoTO4kohSmvbgPsLL11i6oOmOzNAhL6Z8QVaCMbhzLomMXnO55rTDlF-jv3V6WgeMILunMstESzVktPkPFt9wbnNd2wffsrw3gE8TzGt9LUWeAl8k76-WGsNY5-IvlkeUHrmn70gOEWPrdiNS3dFyOqC1xU4Y8LlgdIeOyzJvrGvXhAiwIzG5CJeLKumwL1pRxrb4MgAdGdnne2OQRBBaYa_6FUtQRbAmKUPLRguyef_CyZaLfqFwlwlUG_RhfwWMxLb7uj5EiN20PGdl0RhOtvygLJQYnyPvNnuSQ08tqLX4zA6KtO0y0xyHUmbsdUCMlMxmr3xRTtcet20vFdrWS3Mhu4";
-const G=dec(DATA);
+const DEMO=/[?&]demo/.test(location.search);
+let G;
+if(DEMO){const names=['ซานต้า','รูดอล์ฟ','สโนว์แมน','เอลฟ์','จิงเกิ้ล','คุกกี้'];const o=shuffle(names.slice()),m={};o.forEach((n,i)=>m[n]=o[(i+1)%o.length]);G={a:names,m};}
+else G=dec(DATA);
 // giver of each receiver
 const santaOf={};G.a.forEach(g=>santaOf[G.m[g]]=g);
 // reveal order: follow the chain (receiver of a reveal is asked next after they are revealed as... ) -> start random, next = the santa just revealed
@@ -159,6 +163,7 @@ async function spin(recv){
 function back(){if(busy)return;if(phase==='photo'){phase='ask';only('sAsk');return}if(phase==='ask'&&idx>0){idx--;phase='photo';prog(idx);$('pGiver').textContent=santaOf[order[idx]];$('pRecv').textContent=order[idx];only('sPhoto')}}
 function end(){phase='end';prog(order.length);only('sEnd');$('grid').innerHTML='';order.forEach(r=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=santaOf[r];d.append('🎅 ',b,' 🎁➜ '+r);$('grid').append(d)});bells();confetti(120)}
 
+if(DEMO)$('demoTag').classList.remove('hide');
 $('startBtn').onclick=e=>{e.stopPropagation();next()};
 document.body.addEventListener('click',e=>{if(phase!=='intro')next()});
 addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();next()}else if(e.key==='ArrowLeft')back();else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
