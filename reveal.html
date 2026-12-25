@@ -54,6 +54,19 @@ h1 span{color:var(--gold)}
 @keyframes fall{to{transform:translateY(115vh) rotate(600deg)}}
 .shake{animation:sh .15s infinite}
 @keyframes sh{25%{transform:translate(-6px,3px) rotate(-1deg)}75%{transform:translate(6px,-3px) rotate(1deg)}}
+
+.frame{position:relative;width:min(1200px,92vw);padding:40px 30px 30px;border-radius:36px;
+ background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+ border:10px solid transparent;background-clip:padding-box;box-shadow:0 0 0 10px #fff,0 0 0 20px var(--red),0 30px 60px rgba(0,0,0,.45)}
+.fhead{font-family:'Mali';letter-spacing:.3em;color:var(--gold);font-size:clamp(18px,2.6vw,34px);margin-bottom:24px}
+.ffoot{margin-top:26px;font-family:'Mali';font-size:clamp(16px,2vw,26px);opacity:.8}
+.corner{position:absolute;font-size:clamp(34px,5vw,64px)}
+.corner.tl{top:-34px;left:-30px;transform:rotate(-15deg)}.corner.tr{top:-34px;right:-30px;transform:rotate(15deg)}
+.corner.bl{bottom:-34px;left:-30px}.corner.br{bottom:-34px;right:-30px}
+.snapCount{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-family:'Mali';font-size:clamp(160px,30vw,420px);color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.5)}
+body.photoMode .hint,body.photoMode .progress,body.photoMode #demoTag{opacity:0;transition:opacity .4s}
+.confirm{margin-top:18px;font-size:clamp(14px,1.8vw,20px);color:#ffe07a;min-height:1.4em}
+
 </style>
 </head>
 <body>
@@ -83,13 +96,17 @@ h1 span{color:var(--gold)}
 </section>
 
 <section class="stage hide" id="sPhoto">
-  <div class="kicker">📸 ถ่ายรูปได้เลย!</div>
-  <div class="photo" style="margin-top:20px">
-    <div class="card g"><small>🎅 ซานต้าลับ</small><div class="n" id="pGiver"></div></div>
-    <div class="arrow">🎁➜</div>
-    <div class="card"><small>ผู้รับของขวัญ</small><div class="n" id="pRecv"></div></div>
+  <div class="frame">
+    <div class="fhead"><span>🎄</span> SECRET SANTA 2026 <span>🎄</span></div>
+    <div class="photo">
+      <div class="card g"><small>🎅 ซานต้าลับ</small><div class="n" id="pGiver"></div></div>
+      <div class="arrow">🎁</div>
+      <div class="card"><small>🎀 ผู้รับของขวัญ</small><div class="n" id="pRecv"></div></div>
+    </div>
+    <div class="ffoot">Merry Christmas · 25.12.2026</div>
+    <div class="corner tl">🎁</div><div class="corner tr">⭐</div><div class="corner bl">🔔</div><div class="corner br">🎄</div>
   </div>
-  <div class="label" style="margin-top:26px">ของขวัญนี้สื่อถึงยังไง? ให้ซานต้าเล่าหน่อย 😆</div>
+  <div class="snapCount" id="snapCount"></div>
 </section>
 
 <section class="stage hide" id="sEnd">
@@ -132,7 +149,7 @@ function confetti(n=70){const e=['❄️','🎄','⭐','🎁','🔔','✨','🎅
 
 // progress
 function prog(i){$('prog').innerHTML='';order.forEach((_,k)=>{const b=document.createElement('b');if(k<i)b.className='done';if(k===i)b.className='now';$('prog').append(b)})}
-function only(id){['sIntro','sAsk','sSpin','sPhoto','sEnd'].forEach(s=>$(s).classList.toggle('hide',s!==id))}
+function only(id){if(id!=='sPhoto')document.body.classList.remove('photoMode');['sIntro','sAsk','sSpin','sPhoto','sEnd'].forEach(s=>$(s).classList.toggle('hide',s!==id))}
 
 // state machine: per pair -> ask -> spin(auto) -> photo(hold)
 let idx=-1,phase='intro',busy=false;
@@ -158,13 +175,19 @@ async function spin(recv){
   $('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');
   box.classList.remove('glow');reel.textContent=giver;reel.classList.add('pop');tease.textContent='🎉🎉🎉';fanfare();confetti();
   await wait(1600);reel.classList.remove('pop');
-  $('pGiver').textContent=giver;$('pRecv').textContent=recv;only('sPhoto');
+  $('pGiver').textContent=giver;$('pRecv').textContent=recv;only('sPhoto');document.body.classList.add('photoMode');
+  const sc=$('snapCount');for(const n of ['📸 3','2','1']){sc.textContent=n;beep(990,.15,'triangle',.15);await wait(900)}
+  sc.textContent='';$('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');beep(1600,.1,'square',.08);
 }
 function back(){if(busy)return;if(phase==='photo'){phase='ask';only('sAsk');return}if(phase==='ask'&&idx>0){idx--;phase='photo';prog(idx);$('pGiver').textContent=santaOf[order[idx]];$('pRecv').textContent=order[idx];only('sPhoto')}}
 function end(){phase='end';prog(order.length);only('sEnd');$('grid').innerHTML='';order.forEach(r=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=santaOf[r];d.append('🎅 ',b,' 🎁➜ '+r);$('grid').append(d)});bells();confetti(120)}
 
 if(DEMO)$('demoTag').classList.remove('hide');
-$('startBtn').onclick=e=>{e.stopPropagation();next()};
+$('sIntro').insertAdjacentHTML('beforeend','<div class="confirm" id="confirm"></div>');
+$('startBtn').onclick=e=>{e.stopPropagation();const b=$('startBtn');
+  if(!DEMO&&!b.dataset.ok){b.dataset.ok='1';b.textContent='⚠️ นี่คือผลจริง! กดอีกครั้งเพื่อเริ่ม';$('confirm').textContent='ถ้าแค่จะลอง ให้ใช้ลิงก์ที่มี ?demo=1';return}
+  next()};
+if(!DEMO){addEventListener('keydown',e=>{if(phase==='intro'&&(e.key===' '||e.key==='Enter'||e.key==='ArrowRight')){e.stopImmediatePropagation();e.preventDefault();$('startBtn').click()}},true)}
 document.body.addEventListener('click',e=>{if(phase!=='intro')next()});
 addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();next()}else if(e.key==='ArrowLeft')back();else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
 </script>
