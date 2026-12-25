@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>เฉลย Secret Santa 🎄</title>
+<title>Secret Santa Reveal 🎄</title>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;600&family=Mali:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#c8323c;--green:#1f5e46;--gold:#f2c14e;--cream:#fff7ea;--ink:#3a2420}
@@ -99,24 +99,24 @@ body.photoMode .hint,body.photoMode .progress,body.photoMode #demoTag{opacity:0;
 <canvas id="snow"></canvas>
 <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="progress" id="prog"></div>
-<div id="demoTag" class="hide" style="position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#ffe07a;color:#3a2420;font-weight:600;padding:6px 16px;border-radius:999px;z-index:5">🧪 โหมดทดลอง · ชื่อปลอม ไม่ใช่ผลจริง</div>
+<div id="demoTag" class="hide" style="position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#ffe07a;color:#3a2420;font-weight:600;padding:6px 16px;border-radius:999px;z-index:5">🧪 Demo mode · fake names, not the real results</div>
 <div class="flash" id="flash"></div>
 
 <section class="stage" id="sIntro">
   <div class="kicker">SECRET SANTA 2026</div>
-  <h1>เฉลย<span>ซานต้าลับ</span> 🎅</h1>
-  <div class="label">ใครแอบเป็นซานต้าให้ใคร… ถึงเวลารู้ความจริงแล้ว!</div>
-  <button class="btn" id="startBtn">🎄 เริ่มเฉลย</button>
+  <h1>Secret Santa <span>Reveal</span> 🎅</h1>
+  <div class="label">Who was secretly whose Santa? Time to find out!</div>
+  <button class="btn" id="startBtn">🎄 Start the reveal</button>
 </section>
 
 <section class="stage hide" id="sAsk">
-  <div class="label">คนถัดไปที่จะได้รู้ว่า… ใครเป็นซานต้าของตัวเอง</div>
+  <div class="label">Next up to find out who their Secret Santa is…</div>
   <div class="big gold pop" id="askName"></div>
-  <div class="label" style="margin-top:14px">🎁 ยกของขวัญขึ้นมาโชว์หน่อย!</div>
+  <div class="label" style="margin-top:14px">🎁 Hold up your gift!</div>
 </section>
 
 <section class="stage hide" id="sSpin">
-  <div class="label">ซานต้าลับของ <b class="gold" id="spinFor"></b> คือ…</div>
+  <div class="label"><b class="gold" id="spinFor"></b>’s Secret Santa is…</div>
   <div class="reel" id="reel"><span id="reelTxt"></span></div>
   <div class="tease" id="tease"></div>
 </section>
@@ -125,9 +125,9 @@ body.photoMode .hint,body.photoMode .progress,body.photoMode #demoTag{opacity:0;
   <div class="frame">
     <div class="fhead"><span>🎄</span> SECRET SANTA 2026 <span>🎄</span></div>
     <div class="photo">
-      <div class="card g"><small>🎅 ซานต้าลับ</small><div class="n" id="pGiver"></div></div>
+      <div class="card g"><small>🎅 Secret Santa</small><div class="n" id="pGiver"></div></div>
       <div class="arrow">🎁</div>
-      <div class="card"><small>🎀 ผู้รับของขวัญ</small><div class="n" id="pRecv"></div></div>
+      <div class="card"><small>🎀 Gift receiver</small><div class="n" id="pRecv"></div></div>
     </div>
     <div class="ffoot">Merry Christmas · 25.12.2026</div>
     <div class="corner tl">🎁</div><div class="corner tr">⭐</div><div class="corner bl">🔔</div><div class="corner br">🎄</div>
@@ -137,11 +137,11 @@ body.photoMode .hint,body.photoMode .progress,body.photoMode #demoTag{opacity:0;
 
 <section class="stage hide" id="sEnd">
   <h1>Merry <span>Christmas!</span> 🎄</h1>
-  <div class="label">ขอบคุณซานต้าลับทุกคน ❤️</div>
+  <div class="label">Thank you, Secret Santas ❤️</div>
   <div class="grid" id="grid"></div>
 </section>
 
-<div class="hint" id="hint">แตะจอ / กด Space หรือ → เพื่อไปต่อ · ← ย้อนกลับ · F เต็มจอ</div>
+<div class="hint" id="hint">Tap / Space / → next · ← back · F fullscreen</div>
 
 <script>
 const KEY="giftswap-2026-pinmuk";
@@ -151,7 +151,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues
 const DATA="HG5KOd3slVEpXTaHsO5cYBI6jva5O2p3YoTO4kohSmvbgPsLL11i6oOmOzNAhL6Z8QVaCMbhzLomMXnO55rTDlF-jv3V6WgeMILunMstESzVktPkPFt9wbnNd2wffsrw3gE8TzGt9LUWeAl8k76-WGsNY5-IvlkeUHrmn70gOEWPrdiNS3dFyOqC1xU4Y8LlgdIeOyzJvrGvXhAiwIzG5CJeLKumwL1pRxrb4MgAdGdnne2OQRBBaYa_6FUtQRbAmKUPLRguyef_CyZaLfqFwlwlUG_RhfwWMxLb7uj5EiN20PGdl0RhOtvygLJQYnyPvNnuSQ08tqLX4zA6KtO0y0xyHUmbsdUCMlMxmr3xRTtcet20vFdrWS3Mhu4";
 const DEMO=/[?&]demo/.test(location.search);
 let G;
-if(DEMO){const names=['ซานต้า','รูดอล์ฟ','สโนว์แมน','เอลฟ์','จิงเกิ้ล','คุกกี้'];const o=shuffle(names.slice()),m={};o.forEach((n,i)=>m[n]=o[(i+1)%o.length]);G={a:names,m};}
+if(DEMO){const names=['Santa','Rudolph','Snowman','Elf','Jingle','Cookie'];const o=shuffle(names.slice()),m={};o.forEach((n,i)=>m[n]=o[(i+1)%o.length]);G={a:names,m};}
 else G=dec(DATA);
 // giver of each receiver
 const santaOf={};G.a.forEach(g=>santaOf[G.m[g]]=g);
@@ -192,11 +192,11 @@ async function spin(recv){
   // countdown
   for(const n of ['3','2','1']){reel.innerHTML='<span class="count" style="font-size:1em">'+n+'</span>';beep(660,.25,'triangle',.2);await wait(750)}
   const pool=shuffle(G.a.filter(x=>x!==recv));let i=0,d=50;box.classList.add('glow');$('sSpin').classList.add('shake');drum(4200);
-  const msgs=['ใครน้าาา 🤔','คนนี้หรือเปล่า? 👀','ใจเต้นแรงมาก 💓','ใกล้แล้ว…','อีกนิดดด 🤞'];let step=0;
+  const msgs=['Who could it be? 🤔','Is it this one? 👀','Heart pounding 💓','Almost there…','Just a little more 🤞'];let step=0;
   while(d<480){reel.textContent=pool[i++%pool.length];beep(700+(i%5)*90,.04,'square',.05);if(step++%8===0)tease.textContent=msgs[Math.min(msgs.length-1,Math.floor(step/8))];if(d>220)$('sSpin').classList.remove('shake');await wait(d);d*=d<160?1.07:1.13}
   // fake stop on someone else
-  const fake=pool.find(x=>x!==giver)||giver;reel.textContent=fake;tease.textContent='หยุดที่… '+fake+' ?!';beep(300,.4,'sawtooth',.1);await wait(1400);
-  tease.textContent='เดี๋ยวก่อน… 🤚';drum(1400);await wait(1500);
+  const fake=pool.find(x=>x!==giver)||giver;reel.textContent=fake;tease.textContent='Stopping at… '+fake+' ?!';beep(300,.4,'sawtooth',.1);await wait(1400);
+  tease.textContent='Wait a second… 🤚';drum(1400);await wait(1500);
   // reveal
   $('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');
   box.classList.remove('glow');reel.textContent=giver;reel.classList.add('pop');tease.textContent='🎉🎉🎉';fanfare();confetti();
@@ -211,7 +211,7 @@ function end(){phase='end';prog(order.length);only('sEnd');$('grid').innerHTML='
 if(DEMO)$('demoTag').classList.remove('hide');
 $('sIntro').insertAdjacentHTML('beforeend','<div class="confirm" id="confirm"></div>');
 $('startBtn').onclick=e=>{e.stopPropagation();const b=$('startBtn');
-  if(!DEMO&&!b.dataset.ok){b.dataset.ok='1';b.textContent='⚠️ นี่คือผลจริง! กดอีกครั้งเพื่อเริ่ม';$('confirm').textContent='ถ้าแค่จะลอง ให้ใช้ลิงก์ที่มี ?demo=1';return}
+  if(!DEMO&&!b.dataset.ok){b.dataset.ok='1';b.textContent='⚠️ These are the REAL results! Press again to start';$('confirm').textContent='Just testing? Use the link with ?demo=1';return}
   next()};
 if(!DEMO){addEventListener('keydown',e=>{if(phase==='intro'&&(e.key===' '||e.key==='Enter'||e.key==='ArrowRight')){e.stopImmediatePropagation();e.preventDefault();$('startBtn').click()}},true)}
 document.body.addEventListener('click',e=>{if(phase!=='intro')next()});
